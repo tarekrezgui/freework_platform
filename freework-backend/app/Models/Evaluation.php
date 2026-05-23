@@ -7,26 +7,23 @@ use Illuminate\Database\Eloquent\Model;
 class Evaluation extends Model
 {
     protected $table = 'evaluations';
+    
+    public $incrementing = false;
+    protected $primaryKey = ['from_user_id', 'to_user_id'];
 
     protected $fillable = [
-        'client_id',
-        'freelancer_id',
+        'from_user_id',
+        'to_user_id',
         'note',
         'commentaire',
         'date_evaluation',
     ];
 
-    protected $casts = [
-        'date_evaluation' => 'date',
-    ];
-
-    public function client()
-    {
-        return $this->belongsTo(Client::class, 'client_id');
+    public function sender() {
+        return $this->belongsTo(Utilisateur::class, 'from_user_id');
     }
 
-    public function freelancer()
-    {
-        return $this->belongsTo(Freelancer::class, 'freelancer_id');
+    public function receiver() {
+        return $this->belongsTo(Utilisateur::class, 'to_user_id');
     }
 }

@@ -4,11 +4,11 @@ namespace App\Models;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens; // Added this
+use Laravel\Sanctum\HasApiTokens;
 
 class Utilisateur extends Authenticatable
 {
-    use HasApiTokens, Notifiable; // Added HasApiTokens
+    use HasApiTokens, Notifiable;
 
     protected $table = 'utilisateurs';
 
@@ -17,12 +17,18 @@ class Utilisateur extends Authenticatable
         'prenom',
         'email',
         'mot_de_passe',
+        'numtel',
+        'adresse',
         'role',
         'date_inscription',
     ];
 
     protected $hidden = [
         'mot_de_passe',
+    ];
+
+    protected $casts = [
+        'date_inscription' => 'date',
     ];
 
     public function client()
@@ -33,5 +39,15 @@ class Utilisateur extends Authenticatable
     public function freelancer()
     {
         return $this->hasOne(Freelancer::class, 'utilisateur_id');
+    }
+
+    public function administrateur()
+    {
+        return $this->hasOne(Administrateur::class, 'utilisateur_id');
+    }
+
+    public function abonnements()
+    {
+        return $this->hasMany(Abonnement::class, 'utilisateur_id');
     }
 }

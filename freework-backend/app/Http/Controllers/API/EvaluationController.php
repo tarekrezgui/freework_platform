@@ -9,45 +9,30 @@ use Illuminate\Http\Request;
 
 class EvaluationController extends Controller
 {
-    public function store(Request $request)
-    {
+    public function store(Request $request) {
         $request->validate([
-            'freelancer_id' => 'required|exists:freelancers,id',
-            'note'          => 'required|integer|min:1|max:5',
-            'commentaire'   => 'nullable|string',
+            'to_user_id'  => 'required|exists:utilisateurs,id',
+            'note'        => 'required|integer|min:1|max:5',
+            'commentaire' => 'nullable|string',
         ]);
 
-        $client = $request->user()->client;
+        $evaluation = Evaluation::updateOrCreate(
+            ['from_user_id' => $request->user()->id, 'to_user_id' => $request->to_user_id],
+            ['note' => $request->note, 'commentaire' => $request->commentaire, 'date_evaluation' => now()]
+        );
 
-        if (!$client) {
-            return response()->json(['message' => 'Seuls les clients peuvent évaluer'], 403);
+        // Update target average if they are a freelancer
+        $freelancer = Freelancer::where('utilisateur_id', $request->to_user_id)->first();
+        if ($freelancer) {
+            $avg = Evaluation::where('to_user_id', $request->to_user_id)->avg('note');
+            $freelancer->update(['note_moyenne' => round($avg, 2)]);
         }
 
-        $evaluation = Evaluation::create([
-            'client_id'       => $client->id,
-            'freelancer_id'   => $request->freelancer_id,
-            'note'            => $request->note,
-            'commentaire'     => $request->commentaire,
-            'date_evaluation' => now()->toDateString(),
-        ]);
-
-        $freelancer   = Freelancer::find($request->freelancer_id);
-        $newAverage   = Evaluation::where('freelancer_id', $request->freelancer_id)->avg('note');
-        $freelancer->update(['note_moyenne' => round($newAverage, 2)]);
-
-        return response()->json([
-            'success'    => true,
-            'evaluation' => $evaluation,
-        ], 201);
+        return response()->json(['success' => true, 'evaluation' => $evaluation]);
     }
 
-    public function freelancerEvaluations($freelancerId)
-    {
-        $evaluations = Evaluation::with('client.utilisateur')
-            ->where('freelancer_id', $freelancerId)
-            ->latest()
-            ->get();
-
+    public function freelancerEvaluations($userId) {
+        $evaluations = Evaluation::with('sender')->where('to_user_id', $userId)->get();
         return response()->json($evaluations);
     }
 }

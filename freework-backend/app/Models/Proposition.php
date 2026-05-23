@@ -17,7 +17,7 @@ class Proposition extends Model
 
     protected $casts = [
         'date_proposition' => 'date',
-        'accepted'         => 'boolean',
+        'accepted' => 'boolean',
     ];
 
     public function freelancer()
