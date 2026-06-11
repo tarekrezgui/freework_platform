@@ -1,0 +1,49 @@
+name: freework_app
+description: Freework DZ - Algerian Freelance Platform
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Core
+  provider: ^6.1.1
+  http: ^1.1.0
+  shared_preferences: ^2.2.2
+  
+  # ANIMATIONS & DESIGN (The "Wow" Factor)
+  animate_do: ^3.1.0              # Pour les animations (fade, slide, bounce, zoom)
+  google_fonts: ^6.1.0            # Pour les polices élégantes
+  
+  # Images et cache
+  cached_network_image: ^3.3.0     # Pour charger les images efficacement
+  
+  # Utilitaires
+  intl: ^0.18.1                    # Pour le formatage des dates
+  url_launcher: ^6.2.1              # Pour ouvrir les liens
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  
+  # Configuration des assets (à décommenter quand tu auras des images)
+  # assets:
+  #   - assets/images/
+  #   - assets/animations/
+  
+  # Configuration des polices (si tu veux utiliser des polices locales)
+  # fonts:
+  #   - family: Poppins
+  #     fonts:
+  #       - asset: assets/fonts/Poppins-Regular.ttf
+  #       - asset: assets/fonts/Poppins-Bold.ttf
+  #         weight: 700
